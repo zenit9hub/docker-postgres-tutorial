@@ -5,9 +5,12 @@ FROM postgres:15
 ENV POSTGRES_DB=myapp
 ENV POSTGRES_USER=admin
 ENV POSTGRES_PASSWORD=password123
+ENV POSTGRES_HOST_AUTH_METHOD=md5
+
+# 초기화 스크립트 디렉토리 생성 (필요시)
+# COPY init.sql /docker-entrypoint-initdb.d/
 
 # 포트 노출
 EXPOSE 5432
 
-# 컨테이너 시작 시 실행할 명령어 (이미 이미지에 포함됨)
-CMD ["postgres"]
+# CMD는 베이스 이미지의 기본값 사용 (생략 가능)

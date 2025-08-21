@@ -76,10 +76,18 @@ docker run -d \
 # 컨테이너 내부 접속
 docker exec -it my_postgres_container psql -U admin -d myapp
 
-# 기본 확인 쿼리
-\l        # 데이터베이스 목록
-\dt       # 테이블 목록
-\q        # 종료
+
+# PostgreSQL 내부에서 실행할 명령어들
+\l                    # 데이터베이스 목록
+\c myapp             # myapp 데이터베이스에 연결
+SELECT current_database();  # 현재 데이터베이스 확인
+SELECT current_user;         # 현재 사용자 확인
+
+# 테스트 테이블 생성해보기
+CREATE TABLE test_table (id SERIAL PRIMARY KEY, name VARCHAR(50));
+\dt                  # 방금 생성한 test_table이 보임
+\q                   # 종료
+
 ```
 
 ## 🔧 주요 명령어 설명
